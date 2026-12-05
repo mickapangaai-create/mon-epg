@@ -31,13 +31,13 @@ jobs:
 
     steps:
       - name: Récupérer mon dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Cloner iptv-org/epg
         run: git clone --depth 1 -b master https://github.com/iptv-org/epg.git epg-tool
 
       - name: Installer Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
