@@ -1,1 +1,93 @@
 
+name: Télécharger l'EPG
+
+on:
+  # Toutes les 12 heures (UTC)
+  schedule:
+    - cron: "0 0,12 * * *"
+  # Lancement manuel depuis l'onglet Actions
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Site(s) à télécharger, séparés par des virgules (ex: example.com). Vide = utiliser channels.xml"
+        required: false
+        default: ""
+      days:
+        description: "Nombre de jours de programme (vide = valeur par défaut du site)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # nécessaire pour commiter guide.xml
+
+concurrency:
+  group: epg
+  cancel-in-progress: false
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Récupérer mon dépôt
+        uses: actions/checkout@v4
+
+      - name: Cloner iptv-org/epg
+        run: git clone --depth 1 -b master https://github.com/iptv-org/epg.git epg-tool
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: epg-tool/package-lock.json
+
+      - name: Installer les dépendances
+        working-directory: epg-tool
+        run: npm install
+
+      - name: Télécharger le guide
+        working-directory: epg-tool
+        env:
+          SITES: ${{ github.event.inputs.sites }}
+          DAYS: ${{ github.event.inputs.days }}
+        run: |
+          ARGS="--output=../guide.xml --gzip --maxConnections=5 --timeout=30000"
+
+          if [ -n "$SITES" ]; then
+            ARGS="$ARGS --sites=$SITES"
+          else
+            ARGS="$ARGS --channels=../channels.xml"
+          fi
+
+          if [ -n "$DAYS" ]; then
+            ARGS="$ARGS --days=$DAYS"
+          fi
+
+          echo "Commande : npm run grab --- $ARGS"
+          npm run grab --- $ARGS
+
+      - name: Vérifier le résultat
+        run: ls -lh guide.xml*
+
+      - name: Publier le guide en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide
+          path: |
+            guide.xml
+            guide.xml.gz
+          retention-days: 7
+
+      - name: Commiter le guide dans le dépôt
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.xml guide.xml.gz
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "EPG : mise à jour $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi
