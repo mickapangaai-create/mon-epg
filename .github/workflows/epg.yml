@@ -49,14 +49,17 @@ jobs:
           SITES: ${{ github.event.inputs.sites }}
           DAYS: ${{ github.event.inputs.days }}
         run: |
+          # Les guides sont générés dans le dossier guide/ à la racine du dépôt
+          mkdir -p ../guide
+
           # Options communes (1 journée par défaut)
           COMMON=(--gzip --maxConnections=5 --timeout=30000 --days="${DAYS:-1}")
 
           if [ -n "$SITES" ]; then
             # Lancement manuel avec un ou plusieurs sites
-            npm run grab --- --sites="$SITES" --output=../guide-sites.xml "${COMMON[@]}"
+            npm run grab --- --sites="$SITES" --output=../guide/sites.xml "${COMMON[@]}"
           else
-            # Un guide par fichier : channels/xxx.channels.xml -> guide-xxx.xml
+            # Un guide par fichier : channels/xxx.channels.xml -> guide/xxx.xml
             shopt -s nullglob
             files=(../channels/*.channels.xml)
             if [ ${#files[@]} -eq 0 ]; then
@@ -66,25 +69,25 @@ jobs:
             for f in "${files[@]}"; do
               name=$(basename "$f" .channels.xml)
               echo "=== $name ==="
-              npm run grab --- --channels="$f" --output="../guide-$name.xml" "${COMMON[@]}"
+              npm run grab --- --channels="$f" --output="../guide/$name.xml" "${COMMON[@]}"
             done
           fi
 
       - name: Vérifier le résultat
-        run: ls -lh guide*.xml*
+        run: ls -lh guide/
 
       - name: Publier les guides en artefact
         uses: actions/upload-artifact@v4
         with:
           name: guides
-          path: guide*.xml*
+          path: guide/
           retention-days: 7
 
       - name: Commiter les guides dans le dépôt
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add guide*.xml*
+          git add guide/
           if git diff --cached --quiet; then
             echo "Aucun changement."
           else
