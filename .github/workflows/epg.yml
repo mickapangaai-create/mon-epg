@@ -9,9 +9,9 @@ on:
         required: false
         default: ""
       days:
-        description: "Nombre de jours de programme (défaut : 1 = la journée en cours)"
+        description: "Nombre de jours de programme (défaut : 7 = la semaine à partir d'aujourd'hui)"
         required: false
-        default: "3"
+        default: "7"
 
 permissions:
   contents: write   # nécessaire pour commiter les guides
@@ -52,8 +52,8 @@ jobs:
           # Structure : guide/xml/ pour les .xml et guide/gz/ pour les .xml.gz
           mkdir -p ../guide/xml ../guide/gz
 
-          # Options communes (3 journée par défaut)
-          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-3}")
+          # Options communes (7 jours par défaut)
+          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-7}")
 
           if [ -n "$SITES" ]; then
             # Lancement manuel avec un ou plusieurs sites
