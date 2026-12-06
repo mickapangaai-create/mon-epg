@@ -52,8 +52,8 @@ jobs:
           # Structure : guide/xml/ pour les .xml et guide/gz/ pour les .xml.gz
           mkdir -p ../guide/xml ../guide/gz
 
-          # Options communes (1 journée par défaut)
-          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-1}")
+          # Options communes (3 journée par défaut)
+          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-3}")
 
           if [ -n "$SITES" ]; then
             # Lancement manuel avec un ou plusieurs sites
