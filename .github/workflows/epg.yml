@@ -11,7 +11,7 @@ on:
       days:
         description: "Nombre de jours de programme (défaut : 1 = la journée en cours)"
         required: false
-        default: "1"
+        default: "3"
 
 permissions:
   contents: write   # nécessaire pour commiter les guides
