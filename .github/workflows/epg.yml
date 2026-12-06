@@ -57,12 +57,10 @@ jobs:
 
           if [ -n "$SITES" ]; then
             ARGS+=(--sites="$SITES")
-          else
-            # Tous les fichiers du dossier channels/ sont fusionnés dans un seul guide.xml
-            ARGS+=(--channels="../channels/*.channels.xml")
-            echo "Fichiers channels utilisés :"
-            ls -1 ../channels/*.channels.xml
-          fi
+          for f in ../channels/*.channels.xml; do
+            name=$(basename "$f" .channels.xml)
+            npm run grab --- --channels="$f" --output="../guide-$name.xml" --gzip --maxConnections=5
+          done
 
           # Une seule journée par défaut
           ARGS+=(--days="${DAYS:-1}")
