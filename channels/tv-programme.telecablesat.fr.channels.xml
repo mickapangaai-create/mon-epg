@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="tv-programme.telecablesat.fr" site_id="388" lang="fr" xmltv_id="ACTV.be@SD">ACTV</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="436" lang="fr" xmltv_id="AntenneReunion.fr@SD">Antenne Réunion</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="382" lang="fr" xmltv_id="BX1.be@SD">BX1</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="389" lang="fr" xmltv_id="Bouke.be@SD">Canal C</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="34" lang="fr" xmltv_id="CanalPlus.fr@SD">Canal+</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="936" lang="fr" xmltv_id="CanalZ.be@SD">Canal Z</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="386" lang="fr" xmltv_id="CanalZoom.be@SD">Canal Zoom</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="54" lang="fr" xmltv_id="ComediePlus.fr@SD">Comédie+</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="300" lang="fr" xmltv_id="DisneyJr.fr@SD">Disney Junior</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="1295" lang="fr" xmltv_id="GolfPlus.fr@SD">Golf+</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2184" lang="fr" xmltv_id="InvestigationDiscovery.fr@SD">Discovery Investigation</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="164" lang="fr" xmltv_id="LaUne.be@SD">La Une</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="415" lang="fr" xmltv_id="NauticalChannel.it@SD">Nautical Channel</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="240" lang="fr" xmltv_id="NouvelleCaledonie1ere.nc@SD">Nouvelle-Calédonie la 1ère</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="168" lang="fr" xmltv_id="RTLTVI.be@SD">RTL TVI</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="202" lang="fr" xmltv_id="RTS1.ch@SD">RTS 1</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="835" lang="fr" xmltv_id="StingrayClassica.ca@SD">Stingray Brava</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="232" lang="fr" xmltv_id="TV5MondeEurope.fr@SD">TV5MONDE Europe</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="392" lang="fr" xmltv_id="TVLux.be@SD">TV Lux</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="387" lang="fr" xmltv_id="TeleMB.be@SD">Télé MB</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="383" lang="fr" xmltv_id="Telesambre.be@SD">Télé Sambre</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="187" lang="fr" xmltv_id="Tipik.be@SD">Tipik</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="1168" lang="fr" xmltv_id="TraceSportStars.fr@HD">TRACE Sport Stars</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="391" lang="fr" xmltv_id="Vedia.be@SD">VEDIA</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="295" lang="fr" xmltv_id="ViaATV.mq@SD">ATV Martinique</channel>
+</channels>

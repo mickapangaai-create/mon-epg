@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="tvpassport.com" site_id="ewtn-usa/620" lang="en" xmltv_id="EWTN.us@Canada">EWTN USA</channel>
+  <channel site="tvpassport.com" site_id="rdi-news/8" lang="en" xmltv_id="IciRDI.ca@SD">RDI (News)</channel>
+  <channel site="tvpassport.com" site_id="lcn/432" lang="en" xmltv_id="LCN.ca@SD">LCN</channel>
+  <channel site="tvpassport.com" site_id="ontario-legislature/417" lang="en" xmltv_id="LegislativeAssemblyofOntario.ca@SD">Ontario Legislature</channel>
+</channels>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="tv.blue.ch" site_id="72" lang="fr" xmltv_id="Canal9.ch@SD">Canal 9</channel>
+  <channel site="tv.blue.ch" site_id="355" lang="fr" xmltv_id="Carac1.ch@SD">CARAC 1</channel>
+  <channel site="tv.blue.ch" site_id="301" lang="fr" xmltv_id="Carac2.ch@SD">CARAC 2</channel>
+  <channel site="tv.blue.ch" site_id="246" lang="fr" xmltv_id="Carac3.ch@SD">CARAC 3</channel>
+  <channel site="tv.blue.ch" site_id="1082" lang="fr" xmltv_id="Carac4.ch@SD">CARAC 4</channel>
+  <channel site="tv.blue.ch" site_id="41" lang="fr" xmltv_id="Carac5.ch@SD">CARAC 5</channel>
+  <channel site="tv.blue.ch" site_id="244" lang="fr" xmltv_id="LemanBleu.ch@SD">Léman Bleu Télévision</channel>
+  <channel site="tv.blue.ch" site_id="255" lang="fr" xmltv_id="MCMTop.fr@SD">MCM Top</channel>
+  <channel site="tv.blue.ch" site_id="253" lang="fr" xmltv_id="MaxTV.ch@SD">Max TV</channel>
+  <channel site="tv.blue.ch" site_id="1767" lang="fr" xmltv_id="Nicktoons.fr@SD">Nicktoons F</channel>
+  <channel site="tv.blue.ch" site_id="93" lang="fr" xmltv_id="RMCLife.fr@SD">RMC Life</channel>
+  <channel site="tv.blue.ch" site_id="2096" lang="fr" xmltv_id="RhoneTV.ch@SD">Rhône TV</channel>
+  <channel site="tv.blue.ch" site_id="640" lang="fr" xmltv_id="TVM3.ch@SD">TVM3</channel>
+  <channel site="tv.blue.ch" site_id="1031" lang="de" xmltv_id="ZeeOne.uk@French">Zee One</channel>
+</channels>
