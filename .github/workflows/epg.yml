@@ -1,4 +1,3 @@
-
 name: Télécharger l'EPG
 
 on:
@@ -9,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       sites:
-        description: "Site(s) à télécharger, séparés par des virgules (ex: example.com). Vide = utiliser channels.xml"
+        description: "Site(s) à télécharger, séparés par des virgules (ex: example.com). Vide = utiliser les fichiers du dossier channels/"
         required: false
         default: ""
       days:
@@ -31,13 +30,13 @@ jobs:
 
     steps:
       - name: Récupérer mon dépôt
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Cloner iptv-org/epg
         run: git clone --depth 1 -b master https://github.com/iptv-org/epg.git epg-tool
 
       - name: Installer Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -53,20 +52,24 @@ jobs:
           SITES: ${{ github.event.inputs.sites }}
           DAYS: ${{ github.event.inputs.days }}
         run: |
-          ARGS="--output=../guide.xml --gzip --maxConnections=5 --timeout=30000"
+          # Tableau d'arguments : évite que le shell développe le "*" du wildcard
+          ARGS=(--output=../guide.xml --gzip --maxConnections=5 --timeout=30000)
 
           if [ -n "$SITES" ]; then
-            ARGS="$ARGS --sites=$SITES"
+            ARGS+=(--sites="$SITES")
           else
-            ARGS="$ARGS --channels=../channels.xml"
+            # Tous les fichiers du dossier channels/ sont fusionnés dans un seul guide.xml
+            ARGS+=(--channels="../channels/*.channels.xml")
+            echo "Fichiers channels utilisés :"
+            ls -1 ../channels/*.channels.xml
           fi
 
           if [ -n "$DAYS" ]; then
-            ARGS="$ARGS --days=$DAYS"
+            ARGS+=(--days="$DAYS")
           fi
 
-          echo "Commande : npm run grab --- $ARGS"
-          npm run grab --- $ARGS
+          echo "Commande : npm run grab --- ${ARGS[*]}"
+          npm run grab --- "${ARGS[@]}"
 
       - name: Vérifier le résultat
         run: ls -lh guide.xml*
