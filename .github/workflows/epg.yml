@@ -1,9 +1,9 @@
 name: Télécharger l'EPG
 
 on:
-  # Toutes les 12 heures (UTC)
+  # Toutes les 7 heures (UTC)
   schedule:
-    - cron: "0 0,12 * * *"
+    - cron: "0 0,7 * * *"
   # Lancement manuel depuis l'onglet Actions
   workflow_dispatch:
     inputs:
