@@ -9,9 +9,9 @@ on:
         required: false
         default: ""
       days:
-        description: "Nombre de jours de programme (défaut : 7 = la semaine à partir d'aujourd'hui)"
+        description: "Nombre de jours de programme (défaut : 3 = la semaine à partir d'aujourd'hui)"
         required: false
-        default: "7"
+        default: "3"
 
 permissions:
   contents: write   # nécessaire pour commiter les guides
@@ -53,7 +53,7 @@ jobs:
           mkdir -p ../guide/xml ../guide/gz
 
           # Options communes (7 jours par défaut)
-          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-7}")
+          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-3}")
 
           if [ -n "$SITES" ]; then
             # Lancement manuel avec un ou plusieurs sites
@@ -87,7 +87,7 @@ jobs:
         with:
           name: guides
           path: guide/
-          retention-days: 7
+          retention-days: 3
 
       - name: Commiter les guides dans le dépôt
         run: |
