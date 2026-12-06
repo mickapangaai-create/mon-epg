@@ -1,10 +1,7 @@
 name: Télécharger l'EPG
 
 on:
-  # Toutes les 7 heures (UTC)
-  schedule:
-  - cron: "2-59/5 * * * *"
-  # Lancement manuel depuis l'onglet Actions
+  # Déclenché par cron-job.org (API GitHub) ou à la main depuis l'onglet Actions
   workflow_dispatch:
     inputs:
       sites:
@@ -12,12 +9,12 @@ on:
         required: false
         default: ""
       days:
-        description: "Nombre de jours de programme (vide = valeur par défaut du site)"
+        description: "Nombre de jours de programme (défaut : 1 = la journée en cours)"
         required: false
-        default: ""
+        default: "1"
 
 permissions:
-  contents: write   # nécessaire pour commiter guide.xml
+  contents: write   # nécessaire pour commiter les guides
 
 concurrency:
   group: epg
@@ -46,48 +43,52 @@ jobs:
         working-directory: epg-tool
         run: npm install
 
-      - name: Télécharger le guide
+      - name: Télécharger les guides
         working-directory: epg-tool
         env:
           SITES: ${{ github.event.inputs.sites }}
           DAYS: ${{ github.event.inputs.days }}
         run: |
-          # Tableau d'arguments : évite que le shell développe le "*" du wildcard
-          ARGS=(--output=../guide.xml --gzip --maxConnections=5 --timeout=30000)
+          # Options communes (1 journée par défaut)
+          COMMON=(--gzip --maxConnections=5 --timeout=30000 --days="${DAYS:-1}")
 
           if [ -n "$SITES" ]; then
-            ARGS+=(--sites="$SITES")
-          for f in ../channels/*.channels.xml; do
-            name=$(basename "$f" .channels.xml)
-            npm run grab --- --channels="$f" --output="../guide-$name.xml" --gzip --maxConnections=5
-          done
-
-          # Une seule journée par défaut
-          ARGS+=(--days="${DAYS:-1}")
-
-          echo "Commande : npm run grab --- ${ARGS[*]}"
-          npm run grab --- "${ARGS[@]}"
+            # Lancement manuel avec un ou plusieurs sites
+            npm run grab --- --sites="$SITES" --output=../guide-sites.xml "${COMMON[@]}"
+          else
+            # Un guide par fichier : channels/xxx.channels.xml -> guide-xxx.xml
+            shopt -s nullglob
+            files=(../channels/*.channels.xml)
+            if [ ${#files[@]} -eq 0 ]; then
+              echo "Aucun fichier *.channels.xml trouvé dans channels/"
+              exit 1
+            fi
+            for f in "${files[@]}"; do
+              name=$(basename "$f" .channels.xml)
+              echo "=== $name ==="
+              npm run grab --- --channels="$f" --output="../guide-$name.xml" "${COMMON[@]}"
+            done
+          fi
 
       - name: Vérifier le résultat
-        run: ls -lh guide.xml*
+        run: ls -lh guide*.xml*
 
-      - name: Publier le guide en artefact
+      - name: Publier les guides en artefact
         uses: actions/upload-artifact@v4
         with:
-          name: guide
-          path: |
-            guide.xml
-            guide.xml.gz
+          name: guides
+          path: guide*.xml*
           retention-days: 7
 
-      - name: Commiter le guide dans le dépôt
+      - name: Commiter les guides dans le dépôt
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add guide.xml guide.xml.gz
+          git add guide*.xml*
           if git diff --cached --quiet; then
             echo "Aucun changement."
           else
             git commit -m "EPG : mise à jour $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
             git push
           fi
