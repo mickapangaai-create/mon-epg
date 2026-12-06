@@ -13,4 +13,26 @@
   <channel site="i.mjh.nz" site_id="Plex/fr#6430aa45fc3be5947780904e-692228985cbe620c1f9b6bb9" lang="fr" xmltv_id="SonyOneHitsComedie.fr@HD">Sony One | Hits Comédie</channel>
   <channel site="i.mjh.nz" site_id="Plex/gb#64305451fc3be5947773c339-68a799722895f21006e758e4" lang="en" xmltv_id="TV5MondeInfo.fr@SD">TV5MONDE Info</channel>
   <channel site="i.mjh.nz" site_id="Plex/fr#6430aa45fc3be5947780904e-671ff50c922f0674c9398afb" lang="fr" xmltv_id="VoyagesSaveurs.es@FR">Voyages &amp;amp; Saveurs</channel>
+  <channel site="distro.tv" site_id="83822" lang="en" xmltv_id="KozoomTV.fr@SD">KOZOOM TV</channel>
+  <channel site="epg.tmacaraibes.com" site_id="TMA.gp@SD" lang="fr" xmltv_id="TMA.gp@SD">TMA</channel>
+  <channel site="i.mjh.nz" site_id="Roku/all#a164a2f39b815cb9b6559d99ae0f6e8c" lang="en" xmltv_id="Caillou.fr@SD">Caillou</channel>
+  <channel site="meuguia.tv" site_id="TV5" lang="pt" xmltv_id="TV5MondeLatinAmerica.fr@SD">TV5 Monde</channel>
+  <channel site="nostv.pt" site_id="368" lang="pt" xmltv_id="MCMPop.fr@SD">MCM Pop</channel>
+  <channel site="nowplayer.now.com" site_id="714" lang="en" xmltv_id="TV5MondeAsia.fr@SD">TV5MONDE ASIE</channel>
+  <channel site="nowplayer.now.com" site_id="713" lang="en" xmltv_id="TV5MondeStyle.fr@SD">TV5MONDE Style</channel>
+  <channel site="ontvtonight.com" site_id="ca#69033920/tv5-quebec-canada-hdtv" lang="en" xmltv_id="TV5QuebecCanada.ca@SD">TV5 Québec Canada HDTV</channel>
+  <channel site="programme-tv.vini.pf" site_id="tntv-local" lang="fr" xmltv_id="TNTV.pf@SD">tntv local</channel>
+  <channel site="rts.ch" site_id="5d332a26e06d08eec8ad385d566187df72955623" lang="fr" xmltv_id="RTSInfo.ch@SD">RTS Info</channel>
+  <channel site="sky.com" site_id="GB#3202" lang="en" xmltv_id="MTA1World.uk@SD">MTA1 World HD</channel>
+  <channel site="sky.com" site_id="IT#818" lang="it" xmltv_id="VaticanMedia.va@SD">Vatican Media Europa</channel>
+  <channel site="startimestv.com" site_id="381" lang="fr" xmltv_id="TV5MondeAfrica.fr@SD">TV5 MONDE</channel>
+  <channel site="tataplay.com" site_id="227" lang="en" xmltv_id="FashionTV.in@SD">Fashion TV</channel>
+  <channel site="telenet.tv" site_id="rcontactvision" lang="fr" xmltv_id="RadioContact.be@SD">R. Contact Vision</channel>
+  <channel site="tv.mail.ru" site_id="2280" lang="ru" xmltv_id="ClubbingTV.us@France">Clubbing TV</channel>
+  <channel site="tv.mail.ru" site_id="1282" lang="ru" xmltv_id="FashionTV.ru@SD">Fashion TV</channel>
+  <channel site="tv.mail.ru" site_id="810" lang="ru" xmltv_id="MCMTop.ru@SD">MCM TOP</channel>
+  <channel site="tv.post.lu" site_id="5c2aa860-8096-11e9-b5ca-f345a2ed0fbe" lang="lb" xmltv_id="RTLZwee.lu@SD">RTL Zwee</channel>
+  <channel site="tvcesoir.fr" site_id="70787971/gong" lang="fr" xmltv_id="Gong.fr@SD">Gong</channel>
+  <channel site="tvguide.myjcom.jp" site_id="120_104_65406" lang="ja" xmltv_id="TV5MondePacific.fr@SD">ＴＶ５ＭＯＮＤＥ</channel>
+  <channel site="zap.co.ao" site_id="2427" lang="pt" xmltv_id="DigitalCongoTV.cd@SD">Digital Congo</channel>
 </channels>
