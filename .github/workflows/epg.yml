@@ -49,17 +49,17 @@ jobs:
           SITES: ${{ github.event.inputs.sites }}
           DAYS: ${{ github.event.inputs.days }}
         run: |
-          # Les guides sont générés dans le dossier guide/ à la racine du dépôt
-          mkdir -p ../guide
+          # Structure : guide/xml/ pour les .xml et guide/gz/ pour les .xml.gz
+          mkdir -p ../guide/xml ../guide/gz
 
           # Options communes (1 journée par défaut)
-          COMMON=(--gzip --maxConnections=5 --timeout=30000 --days="${DAYS:-1}")
+          COMMON=(--maxConnections=5 --timeout=30000 --days="${DAYS:-1}")
 
           if [ -n "$SITES" ]; then
             # Lancement manuel avec un ou plusieurs sites
-            npm run grab --- --sites="$SITES" --output=../guide/sites.xml "${COMMON[@]}"
+            npm run grab --- --sites="$SITES" --output=../guide/xml/sites.xml "${COMMON[@]}"
           else
-            # Un guide par fichier : channels/xxx.channels.xml -> guide/xxx.xml
+            # Un guide par fichier : channels/xxx.channels.xml -> guide/xml/xxx.xml
             shopt -s nullglob
             files=(../channels/*.channels.xml)
             if [ ${#files[@]} -eq 0 ]; then
@@ -69,12 +69,18 @@ jobs:
             for f in "${files[@]}"; do
               name=$(basename "$f" .channels.xml)
               echo "=== $name ==="
-              npm run grab --- --channels="$f" --output="../guide/$name.xml" "${COMMON[@]}"
+              npm run grab --- --channels="$f" --output="../guide/xml/$name.xml" "${COMMON[@]}"
             done
           fi
 
+          # Compression : guide/xml/xxx.xml -> guide/gz/xxx.xml.gz
+          # (-n : pas de date dans l'archive, donc pas de changement inutile à chaque exécution)
+          for x in ../guide/xml/*.xml; do
+            gzip -9 -n -c "$x" > "../guide/gz/$(basename "$x").gz"
+          done
+
       - name: Vérifier le résultat
-        run: ls -lh guide/
+        run: ls -lhR guide/
 
       - name: Publier les guides en artefact
         uses: actions/upload-artifact@v4
