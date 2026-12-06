@@ -64,9 +64,8 @@ jobs:
             ls -1 ../channels/*.channels.xml
           fi
 
-          if [ -n "$DAYS" ]; then
-            ARGS+=(--days="$DAYS")
-          fi
+          # Une seule journée par défaut
+          ARGS+=(--days="${DAYS:-1}")
 
           echo "Commande : npm run grab --- ${ARGS[*]}"
           npm run grab --- "${ARGS[@]}"
