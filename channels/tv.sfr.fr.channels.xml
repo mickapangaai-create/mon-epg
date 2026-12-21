@@ -90,7 +90,7 @@
   <channel site="tv.sfr.fr" site_id="1097" lang="fr" xmltv_id="RTNC.cd@SD">RTNC</channel>
   <channel site="tv.sfr.fr" site_id="63" lang="fr" xmltv_id="ScienceVieTV.fr@SD">Science et Vie TV</channel>
   <channel site="tv.sfr.fr" site_id="49" lang="fr" xmltv_id="SerieClub.fr@SD">SERIE CLUB</channel>
-  <channel site="tv.sfr.fr" site_id="479" lang="fr" xmltv_id="Syfy.fr@SD">Syfy</channel>
+  <channel site="tv.sfr.fr" site_id="479" lang="fr" xmltv_id="SciFi.fr@HD">SciFi</channel>
   <channel site="tv.sfr.fr" site_id="4139" lang="fr" xmltv_id="T18.fr@HD">T18</channel>
   <channel site="tv.sfr.fr" site_id="192" lang="fr" xmltv_id="TF1.fr@SD">TF1</channel>
   <channel site="tv.sfr.fr" site_id="1404" lang="fr" xmltv_id="TF1SeriesFilms.fr@SD">TF1 Séries-Films</channel>
