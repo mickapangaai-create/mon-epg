@@ -125,4 +125,5 @@
   <channel site="tv.sfr.fr" site_id="1290" lang="fr" xmltv_id="beINSports1.qa@France">beIN SPORTS 1</channel>
   <channel site="tv.sfr.fr" site_id="781" lang="fr" xmltv_id="i24NEWSFrench.il@SD">i24 News</channel>
   <channel site="tv.sfr.fr" site_id="1750" lang="fr" xmltv_id="viaTelePaese.fr@SD">Télé Paese</channel>
+  <channel site="tv.sfr.fr" site_id="2" lang="fr" xmltv_id="13emeRue.fr@SD">13ème rue</channel>
 </channels>
